@@ -35,6 +35,10 @@
 
 MyArchRice is my Arch Linux and Hyprland desktop, published as dotfiles. It began as a way to learn Linux internals and Wayland compositors from scratch. The repository holds the Hyprland, Waybar and Rofi configuration, GTK and cursor settings, and the scripts that feed the bar. I am moving to Linux Mint, so this build stays here as a snapshot.
 
+<p align="center">
+  <a href="https://github.com/mertkayacs/MyArchRice/graphs/contributors"><img src="https://contrib.rocks/image?repo=mertkayacs/MyArchRice" alt="Avatars of the people who contributed to MyArchRice"></a>
+</p>
+
 ---
 
 ## Why MyArchRice
