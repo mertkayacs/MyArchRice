@@ -168,8 +168,16 @@ Edit the coordinates in `scripts/weather.sh`. It uses Open-Meteo, which needs no
 Kitty opens with SUPER+T and Rofi is the launcher. The repository ships no Kitty or dunst configuration.
 </details>
 
+## Contributing and security
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+New here? Pick an issue labelled [good first issue](https://github.com/mertkayacs/MyArchRice/labels/good%20first%20issue) or [help wanted](https://github.com/mertkayacs/MyArchRice/labels/help%20wanted) and read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 If MyArchRice is useful to you, a ⭐ helps other people find it.
 
 Photos behind the screenshots are credited in [docs/assets/readme/CREDITS.md](docs/assets/readme/CREDITS.md).
+
+**More from [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=myarchrice-repo&utm_content=more-from) and [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=myarchrice-repo&utm_content=more-from):** [Deixis](https://github.com/EschatiaLabs/Deixis), [ReevesAgents](https://github.com/mertkayacs/reevesagents), [xdfdet](https://github.com/mertkayacs/xdfdet), [postkitty](https://github.com/mertkayacs/postkitty), [Ultra Mod](https://github.com/mertkayacs/ultramod), [JevAlt](https://github.com/mertkayacs/jevalt).
 
 [![views](https://hits.sh/github.com/mertkayacs/MyArchRice.svg?view=today-total&style=flat-square&label=views&color=3E5C76&labelColor=1E2A38)](https://github.com/mertkayacs/MyArchRice)
