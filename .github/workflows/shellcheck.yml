@@ -11,6 +11,6 @@ jobs:
   shellcheck:
     permissions:
       contents: read
-    uses: mertkayacs/.github/.github/workflows/shellcheck.yml@a5eadf9026ec912cb0e6f04b280f800c058ba551 # v2
+    uses: mertkayacs/.github/.github/workflows/shellcheck.yml@a4fa58ad9db6f5aef8af68f0e967b32e5f88d7e0 # v2.0.1
     with:
       allow-failure: true
