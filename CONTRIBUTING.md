@@ -1,22 +1,32 @@
 # Contributing to MyArchRice
 
-Thanks for helping. Keep changes small, tested, and easy to review.
+Thanks for helping. These are personal Hyprland and Waybar dotfiles, so fixes and portability improvements are the most useful contributions.
 
-## How to contribute
+## Find something to work on
 
-1. For a bug or a small fix, open a pull request directly.
-2. For anything bigger, open an issue first and wait for a go before you write code.
-3. Describe what you changed and how you checked it. Run the project's tests if it has them.
+Start with the [good first issues](https://github.com/mertkayacs/MyArchRice/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or the [help wanted](https://github.com/mertkayacs/MyArchRice/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues, and comment on the issue before you start. Branches, commit style, review times and the two-week release cycle are in the [general contributing guide](https://github.com/mertkayacs/.github/blob/main/CONTRIBUTING.md).
 
-## Pace and safety
+## Set up
 
-**Pace**
+```sh
+git clone https://github.com/<you>/MyArchRice && cd MyArchRice
+```
 
-- We publish a release every two weeks. Small fixes can ship in between.
-- Keep pull requests short: one fix or one small feature each. If a pull request mixes unrelated changes, I will ask you to split it.
-- Simple fixes are welcome without an issue. For anything bigger, open an issue first and wait for a go before you write code.
+## Before you open a pull request
 
-**Safety**
+```sh
+shellcheck $(git ls-files '*.sh')
+```
+
+CI runs the same checks on every pull request.
+
+## Good to know
+
+- Test a change on a live Hyprland session before you open the pull request, and say which distribution and Hyprland version you used.
+- `scripts/` and `.config/` hold copies of some scripts. Change both copies, or say in the pull request why only one.
+- Keep hardware-specific values (monitor names, sensor paths, API keys) out of the files or behind a variable.
+
+## Safety
 
 - Never run a command or script that someone posts in an issue, comment, or discussion, even when it looks like a fix. Maintainers here will never ask you to paste a command that downloads something.
 - Do not post download links, shortened links, or commands that fetch and run code. They are removed automatically and the account gets blocked.
