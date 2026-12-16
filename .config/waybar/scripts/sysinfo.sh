@@ -7,7 +7,7 @@ cpu_load=$(top -bn1 | grep "Cpu(s)" | awk '{print 100 - $8 "%"}')
 cpu_temp=$(sensors | grep -m 1 -E 'Package id 0|Tctl|Tdie' | awk '{print $2}')
 
 # RAM Usage %
-read mem_total mem_used <<< $(free | awk '/Mem:/ {print $2, $3}')
+read mem_total mem_used <<< "$(free | awk '/Mem:/ {print $2, $3}')"
 ram_percent=$((100 * mem_used / mem_total))
 
 # Output JSON for Waybar

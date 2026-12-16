@@ -12,6 +12,7 @@ OPENER=xdg-open
 TERM_EMU=kitty
 TEXT_EDITOR=$EDITOR
 FILE_MANAGER=xdg-open
+# shellcheck disable=SC2034
 BLUETOOTH_SEND=blueman-sendto
 
 CUR_DIR=$PWD
@@ -47,17 +48,21 @@ declare -a BIN_NO_X_OPTIONS=(
 	"${OPEN_FILE_LOCATION[@]}"
 	"Back"
 )
+# shellcheck disable=SC2034
 declare -a BIN_OPTIONS=(
     "${RUN_COMMANDS[@]}"
     "${BIN_NO_X_OPTIONS[@]}"
 )
+# shellcheck disable=SC2034
 declare -a TEXT_OPTIONS=("${SHELL_NO_X_OPTIONS[@]}")
+# shellcheck disable=SC2034
 declare -a HTML_OPTIONS=(
 	"Open"
 	"Edit"
 	"${OPEN_FILE_LOCATION[@]}"
     "${STANDARD_CONTROLS[@]}"
 )
+# shellcheck disable=SC2034
 declare -a XCF_SVG_OPTIONS=(
 	"Open"
 	"${OPEN_FILE_LOCATION[@]}"
@@ -268,7 +273,7 @@ function web_search() {
 }
 
 # Handles the web search method
-if [ ! -z "$@" ] && ([[ "$@" == ":webbro"* ]] || [[ "$@" == ":wb"* ]])
+if [ -n "$*" ] && ([[ "$*" == ":webbro"* ]] || [[ "$*" == ":wb"* ]])
 then
 	remove=''
 	[[ "$*" = ":webbro"* ]] && remove=":webbro" || remove=":wb"
@@ -277,7 +282,7 @@ then
 	web_search "$(printf '%s\n' "${1//$remove/}")"
 	exit;
 
-elif [ ! -z "$@" ] && ([[ "$@" == ":web"* ]] || [[ "$@" == ":w"* ]])
+elif [ -n "$*" ] && ([[ "$*" == ":web"* ]] || [[ "$*" == ":w"* ]])
 then
 	remove=''
 	[[ "$*" = ":web"* ]] && remove=":web" || remove=":w"
@@ -293,23 +298,23 @@ function find_query() {
 	then
 		if [ -z "$FD_INSTALLED" ];
 		then
-			find "${HOME}" -iname *"${QUERY}"* | sed "s/\/home\/$USER/\~/" |
+			find "${HOME}" -iname "*${QUERY}*" | sed "s/\/home\/$USER/\~/" |
 				awk -v MY_PATH="${MY_PATH}" '{print $0"\0icon\x1f"MY_PATH"/icons/result.svg\n"}'
 		else
-			fd -H ${QUERY} ${HOME} | sed "s/\/home\/$USER/\~/" |
+			fd -H "${QUERY}" "${HOME}" | sed "s/\/home\/$USER/\~/" |
 				awk -v MY_PATH="${MY_PATH}" '{print $0"\0icon\x1f"MY_PATH"/icons/result.svg\n"}'
 		fi
 	fi
 }
 
 # File and calls to the web search
-if [ ! -z "$@" ] && ([[ "$@" == ?(\~)/* ]] || [[ "$@" == \?* ]] || [[ "$@" == \!* ]])
+if [ -n "$*" ] && ([[ "$*" == ?(\~)/* ]] || [[ "$*" == \?* ]] || [[ "$*" == \!* ]])
 then
-	QUERY=$@
+	QUERY=$*
 
 	echo "${QUERY}" >> "${HIST_FILE}"
 
-	if [[ "$@" == ?(\~)/* ]]
+	if [[ "$*" == ?(\~)/* ]]
 	then
 		[[ "$*" = \~* ]] && QUERY="${QUERY//"~"/"$HOME"}"
 
@@ -317,9 +322,9 @@ then
 		exec 1>&-
 		exit
 
-	elif [[ "$@" == \?* ]]
+	elif [[ "$*" == \?* ]]
 	then
-		find_query ${QUERY#\?}	
+		find_query "${QUERY#\?}"
 
 	else
 		# Find the file
@@ -468,7 +473,7 @@ function return_xdg_dir() {
 }
 
 # Show and Clear History
-if [ ! -z "$@" ] && ([[ "$@" == ":sh" ]] || [[ "$@" == ":show_hist" ]])
+if [ -n "$*" ] && ([[ "$*" == ":sh" ]] || [[ "$*" == ":show_hist" ]])
 then
 	hist=$(tac "${HIST_FILE}")
 
@@ -481,7 +486,7 @@ then
 	done <<< "${hist}"
 	
 	exit;
-elif [ ! -z "$@" ] && ([[ "$@" == ":ch" ]] || [[ "$@" == ":clear_hist" ]])
+elif [ -n "$*" ] && ([[ "$*" == ":ch" ]] || [[ "$*" == ":clear_hist" ]])
 then
 	:> "${HIST_FILE}"
 	create_notification "cleared"
@@ -492,7 +497,7 @@ then
 fi
 
 # Accepts XDG command
-if [[ ! -z "$@" ]] && [[ "$@" == ":xdg"* ]]
+if [[ -n "$*" ]] && [[ "$*" == ":xdg"* ]]
 then
 	NEXT_DIR=${*//":xdg "/}
 
@@ -502,7 +507,7 @@ fi
 # Read last location, otherwise we default to PWD.
 [ -f "${PREV_LOC_FILE}" ] && CUR_DIR=$(< "${PREV_LOC_FILE}")
 
-if [[ ! -z "$@" ]] && ([[ "$@" == ":h" ]] || [[ "$@" == ":hidden" ]])
+if [[ -n "$*" ]] && ([[ "$*" == ":h" ]] || [[ "$*" == ":hidden" ]])
 then
 	SHOW_HIDDEN=true
 	navigate_to
@@ -517,33 +522,33 @@ if [ -n "$*" ] && [[ "${ALL_OPTIONS[*]} " = *"$*"* ]]
 then
 	case "${1}" in
 		"Run" )
-			coproc ( eval "$(< ${CURRENT_FILE})" & > /dev/null 2>&1 )
+			coproc { eval "$(< ${CURRENT_FILE})" > /dev/null 2>&1; }
 			kill -9 $(pgrep rofi)
 			;;
 		"Execute in ${TERM_EMU}" )
-			coproc ( eval "${TERM_EMU} \"$(< ${CURRENT_FILE})\"" & > /dev/null 2>&1 )
+			coproc { eval "${TERM_EMU} \"$(< ${CURRENT_FILE})\"" > /dev/null 2>&1; }
 			kill -9 $(pgrep rofi)
 			;;
 		"Open" )
-			coproc ( eval "${OPENER} \"$(< ${CURRENT_FILE})\"" & > /dev/null 2>&1 )
+			coproc { eval "${OPENER} \"$(< ${CURRENT_FILE})\"" > /dev/null 2>&1; }
 			kill -9 $(pgrep rofi)
 			;;
 		"Open file location in ${TERM_EMU}" )
 			file_path="$(< ${CURRENT_FILE})"
-			coproc ( ${TERM_EMU} bash -c "cd ${file_path%/*} ; ${SHELL}" & > /dev/null 2>&1 )
+			coproc { ${TERM_EMU} bash -c "cd ${file_path%/*} ; ${SHELL}" > /dev/null 2>&1; }
 			kill -9 $(pgrep rofi)
 			;;
 		"Open file location in ${FILE_MANAGER}" )
 			file_path="$(< "${CURRENT_FILE}")"
-			coproc ( eval "${FILE_MANAGER} "${file_path%/*}"" & > /dev/null 2>&1 )
+			coproc { eval "${FILE_MANAGER} \"${file_path%/*}\"" > /dev/null 2>&1; }
 			kill -9 $(pgrep rofi)
 			;;
 		"Edit" )
-			coproc ( eval "${TERM_EMU} ${TEXT_EDITOR} \"$(< ${CURRENT_FILE})\"" & > /dev/null 2>&1 )
+			coproc { eval "${TERM_EMU} ${TEXT_EDITOR} \"$(< ${CURRENT_FILE})\"" > /dev/null 2>&1; }
 			kill -9 $(pgrep rofi)
 			;;
 		"Move to trash" )
-			coproc( gio trash "$(< ${CURRENT_FILE})" & > /dev/null 2>&1 )
+			coproc { gio trash "$(< ${CURRENT_FILE})" > /dev/null 2>&1; }
 			create_notification "trashed"
 			CUR_DIR="$(dirname "$(< ${CURRENT_FILE})")"
 			navigate_to
@@ -558,7 +563,7 @@ then
 		"Send via Bluetooth" )
 			rfkill unblock bluetooth &&	bluetoothctl power on 
 			sleep 1
-			blueman-sendto "$(< ${CURRENT_FILE})" & > /dev/null 2>&1
+			blueman-sendto "$(< ${CURRENT_FILE})" > /dev/null 2>&1 &
 			kill -9 $(pgrep rofi)
 			;;
 		"Back" )
@@ -662,7 +667,7 @@ function context_menu() {
 	
 	elif [ ! -w "${CUR_DIR}" ] && [[ "${type}" == "text/x-shellscript" ]]
 	then
-		coproc ( exec "${CUR_DIR}" & > /dev/null  2>&1 )
+		coproc { exec "${CUR_DIR}" > /dev/null 2>&1; }
 	
 	else
 		if [ ! -d "${CUR_DIR}" ] && [ ! -f "${CUR_DIR}" ]
@@ -675,7 +680,7 @@ function context_menu() {
 
 			web_search "!${QUERY}"
 		else
-			coproc ( ${OPENER} "${CUR_DIR}" & > /dev/null  2>&1 )
+			coproc { ${OPENER} "${CUR_DIR}" > /dev/null 2>&1; }
 		fi
 	fi
 	exit;
