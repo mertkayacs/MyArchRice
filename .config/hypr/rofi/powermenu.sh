@@ -16,19 +16,19 @@ options="$lock\n$suspend\n$logout\n$reboot\n$shutdown"
 
 chosen="$(echo -e "$options" | $rofi_command -dmenu -selected-row 0)"
 case $chosen in
-    $shutdown)
+    "$shutdown")
       systemctl poweroff
         ;;
-    $reboot)
+    "$reboot")
 		  systemctl reboot
         ;;
-    $lock)
+    "$lock")
 			betterlockscreen -l
         ;;
-    $suspend)
+    "$suspend")
 		  systemctl suspend
         ;;
-    $logout)
+    "$logout")
       bspc quit
         ;;
 esac
